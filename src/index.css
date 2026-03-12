@@ -239,7 +239,8 @@ button {
   }
 
   .brand-section {
-    height: 60vh !important;
+    height: auto !important;
+    padding: 4rem 0 !important;
   }
   .brand-title {
     font-size: 1.8rem !important;

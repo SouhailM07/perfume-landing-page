@@ -1,22 +1,16 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Home, Mic, Play, Heart, ShoppingCart, ArrowUpRight, Leaf, Star, Sparkles, ArrowRight, Instagram, Twitter, Facebook } from 'lucide-react';
+import { Home, Mic, Play, Heart, ShoppingCart, ArrowUpRight, Leaf, Star, Sparkles, Instagram, Twitter, Facebook } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState('Vanilla');
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -350, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 350, behavior: 'smooth' });
-    }
-  };
 
   const categories = ['Jasmine', 'Rose', 'Vanilla', 'Melon', 'Amber'];
   
@@ -288,49 +282,52 @@ function App() {
 
       {/* SECTION 3: COLLECTION CAROUSEL */}
       <section className="collection-section" style={{ padding: '6rem 0', background: 'rgba(0,0,0,0.2)' }}>
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          className="w-full max-w-[100vw]"
+        >
         <div className="collection-header" style={{ padding: '0 4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '4rem' }}>
           <div>
             <h2 className="font-serif" style={{ fontSize: '3.5rem', marginBottom: '1rem' }}>The <span style={{ color: '#FF8A00', fontStyle: 'italic' }}>Collection</span></h2>
             <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: '400px' }}>Discover our range of signature scents, each thoughtfully formulated to express a unique persona.</p>
           </div>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <button onClick={scrollLeft} style={{ width: '50px', height: '50px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }}>
-               <ArrowRight size={20} style={{ transform: 'rotate(180deg)' }} />
-            </button>
-            <button onClick={scrollRight} style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#FF8A00', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }}>
-               <ArrowRight size={20} />
-            </button>
+          <div style={{ display: 'flex', gap: '1rem', position: 'relative' }}>
+            <CarouselPrevious style={{ position: 'relative', left: 'auto', right: 'auto', translate: 'none', width: '50px', height: '50px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white', background: 'transparent' }} />
+            <CarouselNext style={{ position: 'relative', left: 'auto', right: 'auto', translate: 'none', width: '50px', height: '50px', borderRadius: '50%', background: '#FF8A00', border: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }} />
           </div>
         </div>
 
-        {/* Carousel Grid */}
-        <div ref={carouselRef} className="collection-grid" style={{ display: 'flex', gap: '2rem', padding: '0 4rem', overflowX: 'auto', paddingBottom: '2rem', scrollbarWidth: 'none' }}>
+        <CarouselContent className="collection-grid" style={{ padding: '0 4rem', paddingBottom: '2rem' }}>
            {collection.map((item, index) => (
-             <motion.div 
-                key={item.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="collection-card"
-                style={{ minWidth: '350px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '24px', padding: '2rem', cursor: 'pointer' }}
-                whileHover={{ y: -10, background: 'rgba(255,255,255,0.05)' }}
-             >
-                <div style={{ height: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '2rem' }}>
-                  <img src={item.image} alt={item.name} style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.4))' }} />
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                  <div>
-                    <p style={{ color: '#FF8A00', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>{item.type}</p>
-                    <h3 className="font-serif" style={{ fontSize: '1.8rem' }}>{item.name}</h3>
+             <CarouselItem key={item.name} className="md:basis-1/2 lg:basis-1/3" style={{ minWidth: '350px' }}>
+               <motion.div 
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.2 }}
+                  className="collection-card"
+                  style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '24px', padding: '2rem', cursor: 'pointer', height: '100%' }}
+                  whileHover={{ y: -10, background: 'rgba(255,255,255,0.05)' }}
+               >
+                  <div style={{ height: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '2rem' }}>
+                    <img src={item.image} alt={item.name} style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.4))' }} />
                   </div>
-                  <button style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }}>
-                     <ShoppingCart size={18} />
-                  </button>
-                </div>
-             </motion.div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                    <div>
+                      <p style={{ color: '#FF8A00', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>{item.type}</p>
+                      <h3 className="font-serif" style={{ fontSize: '1.8rem' }}>{item.name}</h3>
+                    </div>
+                    <button style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }}>
+                       <ShoppingCart size={18} />
+                    </button>
+                  </div>
+               </motion.div>
+             </CarouselItem>
            ))}
-        </div>
+        </CarouselContent>
+        </Carousel>
       </section>
 
       {/* SECTION 4: BRAND STORY BANNER */}
@@ -342,13 +339,14 @@ function App() {
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1 }}
-          style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px', padding: '0 2rem' }}
+          className="brand-content"
+          style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px', padding: '2rem' }}
         >
           <div style={{ width: '60px', height: '60px', border: '1px solid #FF8A00', margin: '0 auto 2rem auto', display: 'flex', justifyContent: 'center', alignItems: 'center', transform: 'rotate(45deg)' }}>
             <span style={{ transform: 'rotate(-45deg)', fontSize: '1.5rem', fontWeight: 600, color: '#FF8A00' }}>N</span>
           </div>
           <h2 className="font-serif brand-title" style={{ fontSize: '3rem', marginBottom: '1.5rem' }}>Crafting Elegance Since 1994</h2>
-          <p className="brand-subtitle" style={{ fontSize: '1.2rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.8, marginBottom: '2rem' }}>
+          <p className="brand-subtitle" style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, marginBottom: '2rem', padding: '0 1rem' }}>
             We believe that a scent is an invisible garment that defines your presence. Born in the heart of Grasse, our perfumes are a celebration of nature's finest elements, blended with century-old traditions.
           </p>
           <button style={{ padding: '1rem 2.5rem', borderRadius: '30px', border: '1px solid white', background: 'transparent', color: 'white', fontWeight: 500, fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
